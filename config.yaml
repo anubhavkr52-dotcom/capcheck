@@ -1,0 +1,60 @@
+site:
+  name: "CapCheck"
+  tagline: "Finance, No Cap. Deep dives for people who'd rather not get cooked by fine print."
+  base_url: "https://yourusername.github.io/capcheck"
+  author: "CapCheck Editorial Engine"
+  language: "en"
+  posts_per_run: 1 # Mon/Wed/Fri cron = 3 blog posts per week
+  min_word_count: 1400
+
+instagram:
+  enabled: true
+  posts_per_day: 2 # Morning Carousel (09:00 IST) + Evening Reel (20:00 IST)
+  morning_format: "carousel"
+  evening_format: "reel"
+
+categories:
+  - "Credit & Debt"
+  - "Money Moves"
+  - "Macro & Rates"
+  - "Market Lore"
+  - "Side-Quest Math"
+
+rss_feeds:
+  - name: "SEBI Official Updates"
+    url: "https://www.sebi.gov.in/sebirss.xml"
+    category: "Market Lore"
+  - name: "MarketWatch Top Stories"
+    url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+    category: "Macro & Rates"
+  - name: "Yahoo Finance News"
+    url: "https://www.yahoo.com/news/rss/finance"
+    category: "Market Lore"
+
+evergreen_backlog:
+  - title: "Why 'Buy Now, Pay Later' Apps Are Just Rebranded Subprime Credit (And How the Late Fee Math Works)"
+    category: "Credit & Debt"
+    angle: "Deconstruct BNPL unit economics, merchant discount rates, and late-fee compounding for 20-somethings."
+  - title: "Direct vs. Regular Mutual Funds: How a 1% Expense Ratio Quietly Eats ₹18+ Lakhs Over 25 Years"
+    category: "Money Moves"
+    angle: "Show the exact compounding drag of trail commissions using real SIP math."
+  - title: "ESOPs & RSUs Unpacked: Why Your Startup 'Paper Millions' Could Trigger a Tax Bill Before Liquidity"
+    category: "Side-Quest Math"
+    angle: "Explain vesting cliffs, exercise price, perquisite tax, and capital gains in plain Gen-Z English."
+  - title: "Emergency Funds vs. High-Yield Debt: The Exact Order of Operations When You Get Your First Real Paycheck"
+    category: "Money Moves"
+    angle: "Build a strict, math-backed waterfall for liquidity, insurance, high-APR debt, and index investing."
+  - title: "How Sovereign Bond Yields Secretly Control Your Rent, Tech Layoffs, and Startup Valuations"
+    category: "Macro & Rates"
+    angle: "Connect the 10-year yield curve and discount rates (DCF) to real-world Gen-Z career and housing costs."
+
+editorial_voice:
+  tone: "Gen-Z fluent, sharp, zero corporate fluff, institutionally accurate, skeptical of hype"
+  required_sections:
+    - "TL;DR (The 30-Second Receipt)"
+    - "Why Should You Actually Care?"
+    - "The Mechanics (With Real Math)"
+    - "The Fine Print / What Nobody Mentions"
+    - "Your Actionable Playbook"
+    - "Receipts & Sources"
+  disclaimer: "Educational deep dive only — not personalized financial, tax, or investment advice. Verify rates and regulations with primary sources before acting."

@@ -1,0 +1,50 @@
+name: CapCheck Blog Autopilot (3x/Week)
+
+on:
+  schedule:
+    # Runs Monday, Wednesday, Friday at 08:00 IST (02:30 UTC) -> 3 blog posts/week
+    - cron: "30 2 * * 1,3,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate new blog post & rebuild static site
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-2.5-flash"
+        run: python -m pipeline.run_autopilot
+
+      - name: Commit new post and built site
+        run: |
+          git config user.name "CapCheck Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add content/posts data/published_history.json dist
+          git diff --cached --quiet || git commit -m "chore(blog): publish scheduled deep dive"
+          git push
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4

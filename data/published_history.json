@@ -1,0 +1,25 @@
+{
+  "published": [
+    {
+      "topic_id": "seed-001",
+      "title": "The 'No-Cost' EMI & Credit Card Minimum Due Trap: Why 42% APR Is Quietly Wrecking Your 20s",
+      "slug": "no-cost-emi-and-credit-card-minimum-due-trap",
+      "source_url": "",
+      "published_at": "2026-11-17T08:00:00+00:00"
+    },
+    {
+      "topic_id": "seed-002",
+      "title": "SIPs, Index Funds & The ₹10,000/Month Playbook: Why Starting at 23 Beats Earning 2x at 33",
+      "slug": "sip-index-funds-10k-playbook-starting-at-23",
+      "source_url": "",
+      "published_at": "2026-11-17T08:00:00+00:00"
+    },
+    {
+      "topic_id": "seed-003",
+      "title": "Central Bank Rate Cuts Explained Like You're Not a Wall Street Bro: What RBI & Fed Moves Do to Your Rent, Loans, and Tech Job",
+      "slug": "central-bank-rate-cuts-rent-loans-tech-jobs",
+      "source_url": "",
+      "published_at": "2026-11-17T08:00:00+00:00"
+    }
+  ]
+}

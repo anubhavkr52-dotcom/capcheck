@@ -1,0 +1,70 @@
+name: CapCheck Instagram Autopilot (2x/Day)
+
+on:
+  schedule:
+    # Twice daily: 09:00 IST (03:30 UTC -> Carousel) & 20:00 IST (14:30 UTC -> Reel)
+    - cron: "30 3,14 * * *"
+  workflow_dispatch:
+    inputs:
+      ig_format:
+        description: "Format to publish (auto, carousel, or reel)"
+        required: false
+        default: "auto"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish-instagram:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg & Python dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-liberation
+          pip install -r requirements.txt
+
+      - name: Generate daily Instagram Carousel or Reel asset
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-2.5-flash"
+          GEMINI_TTS_MODEL: "gemini-3.8-flash-tts"
+        run: python -m pipeline.run_autopilot --social-only --ig-format "${{ github.event.inputs.ig_format || 'auto' }}"
+
+      - name: Commit social assets & deploy to GitHub Pages (public HTTPS URLs)
+        run: |
+          git config user.name "CapCheck Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add dist data/instagram_history.json
+          git diff --cached --quiet || git commit -m "chore(ig): build daily Instagram asset"
+          git push
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+
+      - name: Publish to Instagram Graph API (when secrets are configured)
+        if: ${{ env.IG_USER_ID != '' && env.IG_ACCESS_TOKEN != '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          python -m pipeline.run_autopilot --social-only --ig-format "${{ github.event.inputs.ig_format || 'auto' }}" --publish-ig
+          git add data/instagram_history.json
+          git diff --cached --quiet || git commit -m "chore(ig): record published Instagram post"
+          git push
